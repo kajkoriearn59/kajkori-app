@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaj Kori Earn</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{font-family:sans-serif;background:#0f172a;color:#fff;margin:0;padding:20px;padding-bottom:90px}
+.card{background:#1e293b;border-radius:16px;padding:20px;margin-bottom:15px}
+button{background:#22c55e;color:#fff;border:0;border-radius:12px;padding:14px;width:100%;font-size:17px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex}
+.nav div{flex:1;text-align:center;padding:16px;cursor:pointer}
+.page{display:none}.active{display:block}
+.big{font-size:34px;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="home" class="page active">
+<h2>🏠 Kaj Kori Earn</h2>
+<div class="card">আমার ব্যালেন্স<div class="big">৳<span id="bal">0</span></div></div>
+<div class="card">কাজ কইরা টাকা আয় করো, প্রতিদিন নতুন টাস্ক আসবে।</div>
+</div>
+<div id="tasks" class="page">
+<h2>📋 Tasks</h2>
+<div class="card">চ্যানেলে জয়েন করো<br><br><button onclick="earn(10)">কাজ শেষ, ৳10 নাও</button></div>
+<div class="card">বন্ধুকে ইনভাইট করো<br><br><button onclick="earn(20)">কাজ শেষ, ৳20 নাও</button></div>
+</div>
+<div id="wallet" class="page">
+<h2>👛 Wallet</h2>
+<div class="card">ব্যালেন্স<div class="big">৳<span id="bal2">0</span></div></div>
+<button onclick="alert('উইথড্র শীঘ্রই আসতেছে')">টাকা তুলো</button>
+</div>
+<div class="nav">
+<div onclick="show('home')">🏠<br>Home</div>
+<div onclick="show('tasks')">📋<br>Tasks</div>
+<div onclick="show('wallet')">👛<br>Wallet</div>
+</div>
+<script>
+let b=+localStorage.getItem('bal')||0;
+function draw(){bal.textContent=b;bal2.textContent=b}
+function earn(n){b+=n;localStorage.setItem('bal',b);draw();alert('৳'+n+' যোগ হইছে')}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+draw();
+if(window.Telegram&&Telegram.WebApp)Telegram.WebApp.ready();
+</script>
+</body>
+</html>
