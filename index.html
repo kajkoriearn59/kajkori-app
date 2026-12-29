@@ -2,47 +2,97 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kaj Kori Earn</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body{font-family:sans-serif;background:#0f172a;color:#fff;margin:0;padding:20px;padding-bottom:90px}
-.card{background:#1e293b;border-radius:16px;padding:20px;margin-bottom:15px}
-button{background:#22c55e;color:#fff;border:0;border-radius:12px;padding:14px;width:100%;font-size:17px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex}
-.nav div{flex:1;text-align:center;padding:16px;cursor:pointer}
-.page{display:none}.active{display:block}
-.big{font-size:34px;font-weight:bold}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:#fff;padding:16px;padding-bottom:90px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#22c55e}
+.bell{background:#1e293b;padding:10px 14px;border-radius:50%}
+.card{background:linear-gradient(135deg,#22c55e,#0ea5e9);border-radius:20px;padding:22px;margin-bottom:16px}
+.card p{opacity:.9}
+.balance{font-size:38px;font-weight:bold;margin:8px 0}
+.btn{background:#fff;color:#111;border:0;padding:12px 20px;border-radius:30px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.box{background:#1e293b;border-radius:16px;padding:16px;text-align:center}
+.box b{font-size:20px;color:#22c55e}
+h3{margin-bottom:12px}
+.task{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.task small{color:#94a3b8}
+.claim{background:#22c55e;color:#fff;border:0;padding:10px 16px;border-radius:30px;font-weight:bold}
+.claim:disabled{background:#475569}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#111827;display:flex;justify-content:space-around;padding:14px 0;border-top:1px solid #1e293b}
+.nav div{text-align:center;font-size:13px;color:#94a3b8}
+.nav .active{color:#22c55e;font-weight:bold}
 </style>
 </head>
 <body>
-<div id="home" class="page active">
-<h2>🏠 Kaj Kori Earn</h2>
-<div class="card">আমার ব্যালেন্স<div class="big">৳<span id="bal">0</span></div></div>
-<div class="card">কাজ কইরা টাকা আয় করো, প্রতিদিন নতুন টাস্ক আসবে।</div>
+
+<div class="top">
+  <div class="logo">Kaj Kori <span>Earn</span></div>
+  <div class="bell">🔔</div>
 </div>
-<div id="tasks" class="page">
-<h2>📋 Tasks</h2>
-<div class="card">চ্যানেলে জয়েন করো<br><br><button onclick="earn(10)">কাজ শেষ, ৳10 নাও</button></div>
-<div class="card">বন্ধুকে ইনভাইট করো<br><br><button onclick="earn(20)">কাজ শেষ, ৳20 নাও</button></div>
+
+<div class="card">
+  <p>আমার ব্যালেন্স</p>
+  <div class="balance">৳<span id="bal">0.00</span></div>
+  <p>কমপক্ষে ৫০ টাকা হইলে তুলতে পারবা</p><br>
+  <button class="btn" onclick="alert('৫০ টাকা হইলে বিকাশে তুলতে পারবা')">টাকা তোলো</button>
 </div>
-<div id="wallet" class="page">
-<h2>👛 Wallet</h2>
-<div class="card">ব্যালেন্স<div class="big">৳<span id="bal2">0</span></div></div>
-<button onclick="alert('উইথড্র শীঘ্রই আসতেছে')">টাকা তুলো</button>
+
+<div class="grid">
+  <div class="box"><b id="done">0</b><br>কাজ শেষ</div>
+  <div class="box"><b>৫০৳</b><br>তুলতে লাগবে</div>
 </div>
+
+<h3>আজকের কাজ</h3>
+
+<div class="task">
+  <div>📺 বিজ্ঞাপন দেখো<br><small>পুরস্কার ০.৫০ টাকা</small></div>
+  <button class="claim" onclick="earn(this,0.5)">করো</button>
+</div>
+
+<div class="task">
+  <div>👥 বন্ধুরে ডাকো<br><small>পুরস্কার ১ টাকা</small></div>
+  <button class="claim" onclick="earn(this,1)">করো</button>
+</div>
+
+<div class="task">
+  <div>📢 চ্যানেলে যোগ দাও<br><small>পুরস্কার ১ টাকা</small></div>
+  <button class="claim" onclick="earn(this,1)">করো</button>
+</div>
+
+<div class="task">
+  <div>🎁 প্রতিদিনের বোনাস<br><small>পুরস্কার ০.৫০ টাকা</small></div>
+  <button class="claim" onclick="earn(this,0.5)">নাও</button>
+</div>
+
 <div class="nav">
-<div onclick="show('home')">🏠<br>Home</div>
-<div onclick="show('tasks')">📋<br>Tasks</div>
-<div onclick="show('wallet')">👛<br>Wallet</div>
+  <div class="active">🏠<br>হোম</div>
+  <div>📋<br>কাজ</div>
+  <div>👛<br>ওয়ালেট</div>
+  <div>👤<br>আমি</div>
 </div>
+
 <script>
-let b=+localStorage.getItem('bal')||0;
-function draw(){bal.textContent=b;bal2.textContent=b}
-function earn(n){b+=n;localStorage.setItem('bal',b);draw();alert('৳'+n+' যোগ হইছে')}
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
-draw();
-if(window.Telegram&&Telegram.WebApp)Telegram.WebApp.ready();
+let bal=parseFloat(localStorage.getItem('bal')||0);
+let done=parseInt(localStorage.getItem('done')||0);
+function show(){
+  document.getElementById('bal').innerText=bal.toFixed(2);
+  document.getElementById('done').innerText=done;
+}
+function earn(btn,tk){
+  bal+=tk; done++;
+  localStorage.setItem('bal',bal);
+  localStorage.setItem('done',done);
+  btn.innerText='হইছে ✓'; btn.disabled=true;
+  show();
+}
+show();
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
 </script>
 </body>
 </html>
