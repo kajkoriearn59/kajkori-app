@@ -1,132 +1,80 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kaj Kori Earn</title>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KajKori Earn</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f172a;color:#fff;padding:16px;padding-bottom:90px}
-.page{display:none}.page.active{display:block}
-.logo{font-size:22px;font-weight:bold;margin-bottom:16px}
-.logo span{color:#22c55e}
-.card{background:linear-gradient(135deg,#22c55e,#0ea5e9);border-radius:20px;padding:22px;margin-bottom:16px}
-.balance{font-size:38px;font-weight:bold;margin:8px 0}
-.btn{background:#fff;color:#111;border:0;padding:12px 20px;border-radius:30px;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-.box{background:#1e293b;border-radius:16px;padding:16px;text-align:center}
-.box b{font-size:20px;color:#22c55e}
-h3{margin-bottom:12px}
-.task{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.task small{color:#94a3b8}
-.claim{background:#22c55e;color:#fff;border:0;padding:10px 16px;border-radius:30px;font-weight:bold}
-.claim:disabled{background:#475569}
-input{width:100%;padding:14px;border-radius:12px;border:0;margin:10px 0;font-size:16px}
-.wide{width:100%;background:#22c55e;color:#fff;border:0;padding:14px;border-radius:30px;font-weight:bold;font-size:16px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#111827;display:flex;justify-content:space-around;padding:14px 0}
-.nav div{text-align:center;font-size:13px;color:#94a3b8;cursor:pointer}
-.nav .active{color:#22c55e;font-weight:bold}
-</style>
-</head>
-<body>
-
-<div id="home" class="page active">
-  <div class="logo">Kaj Kori <span>Earn</span></div>
-  <div class="card">
-    <p>আমার ব্যালেন্স</p>
-    <div class="balance">৳<span class="bal">0.00</span></div>
-    <p>কমপক্ষে ৫০ টাকা হইলে তুলতে পারবা</p><br>
-    <button class="btn" onclick="go('wallet',2)">টাকা তোলো</button>
-  </div>
-  <div class="grid">
-    <div class="box"><b id="done">0</b><br>কাজ শেষ</div>
-    <div class="box"><b>৫০৳</b><br>তুলতে লাগবে</div>
-  </div>
-  <h3>আজকের কাজ</h3>
-  <div id="tasks"></div>
-</div>
-
-<div id="work" class="page">
-  <div class="logo">সব <span>কাজ</span></div>
-  <div id="tasks2"></div>
-</div>
-
-<div id="wallet" class="page">
-  <div class="logo">আমার <span>ওয়ালেট</span></div>
-  <div class="card">
-    <p>ব্যালেন্স</p>
-    <div class="balance">৳<span class="bal">0.00</span></div>
-  </div>
-  <p>বিকাশ নম্বর দাও:</p>
-  <input id="bkash" type="tel" placeholder="01XXXXXXXXX">
-  <button class="wide" onclick="withdraw()">টাকা তোলার আবেদন করো</button>
-</div>
-
-<div id="me" class="page">
-  <div class="logo">আমার <span>প্রোফাইল</span></div>
-  <div class="box">
-    <div style="font-size:50px">👤</div>
-    <b id="name">ব্যবহারকারী</b><br><br>
-    ব্যালেন্স: ৳<span class="bal">0.00</span><br>
-    কাজ শেষ: <span id="done2">0</span>টা
-  </div>
-</div>
-
-<div class="nav">
-  <div class="active" onclick="go('home',0)">🏠<br>হোম</div>
-  <div onclick="go('work',1)">📋<br>কাজ</div>
-  <div onclick="go('wallet',2)">👛<br>ওয়ালেট</div>
-  <div onclick="go('me',3)">👤<br>আমি</div>
-</div>
-
+body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:16px 16px 80px}
+.box{background:#222;border-radius:14px;padding:16px;margin:12px 0}
+button{background:#2ecc71;border:0;border-radius:10px;padding:12px;color:#fff;font-weight:bold}
+.wide{width:100%;margin-top:10px}
+input{width:100%;padding:12px;border-radius:10px;border:0;box-sizing:border-box;margin:8px 0}
+.page{display:none}.page.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#222;display:flex}
+nav button{flex:1;background:none;border-radius:0;padding:16px 0}
+</style></head><body>
+<div id="home" class="page on">
+<h2>👋 <span id="name">বন্ধু</span></h2>
+<div class="box">💰 ব্যালেন্স<br><h1>৳<span class="bal">0</span></h1>
+কাজ শেষ: <span class="done">0</span>টা</div>
+<div class="box">👥 রেফার: <b class="refs">0</b>/৫ জন<br>
+টাকা তুলতে ৫ জন রেফার লাগবে</div></div>
+<div id="tasks" class="page"><h2>📋 কাজ</h2>
+<div class="box">ভিডিও দেখো <b>৳৫</b>
+<button class="wide" onclick="earn(5)">কাজ করো</button></div>
+<div class="box">অ্যাপ ডাউনলোড করো <b>৳১০</b>
+<button class="wide" onclick="earn(10)">কাজ করো</button></div>
+<div class="box">ওয়েবসাইট ঘুরো <b>৳৩</b>
+<button class="wide" onclick="earn(3)">কাজ করো</button></div></div>
+<div id="wallet" class="page"><h2>👛 ওয়ালেট</h2>
+<div class="box">💰 ব্যালেন্স: <b>৳<span class="bal">0</span></b><br><br>
+👥 রেফার: <b class="refs">0</b>/৫ জন</div>
+<p>বিকাশ নম্বর দাও:</p><input id="num" placeholder="01XXXXXXXXX">
+<p>কত টাকা তুলবা:</p><input id="amt" type="number" placeholder="50">
+<button class="wide" onclick="withdraw()">টাকা তোলো</button></div>
+<div id="me" class="page"><h2>👤 আমি</h2>
+<div class="box">নাম: <span id="name2">বন্ধু</span><br><br>
+💰 ব্যালেন্স: ৳<span class="bal">0</span><br><br>
+✅ কাজ শেষ: <span class="done">0</span>টা</div>
+<div class="box"><b>👥 রেফার করো</b><br><br>
+টাকা তুলতে ৫ জন রেফার লাগবে<br>
+তোমার রেফার: <b class="refs">0</b>/৫<br>
+<input id="reflink" readonly>
+<button class="wide" onclick="copyRef()">রেফার লিংক কপি করো</button></div></div>
+<nav>
+<button onclick="go('home')">🏠 হোম</button>
+<button onclick="go('tasks')">📋 কাজ</button>
+<button onclick="go('wallet')">👛 ওয়ালেট</button>
+<button onclick="go('me')">👤 আমি</button></nav>
 <script>
-let bal=parseFloat(localStorage.getItem('bal')||0);
-let done=parseInt(localStorage.getItem('done')||0);
-let list=[
- ['📺 বিজ্ঞাপন দেখো',0.5],
- ['👥 বন্ধুরে ডাকো',1],
- ['📢 চ্যানেলে যোগ দাও',1],
- ['🎁 প্রতিদিনের বোনাস',0.5]
-];
-function draw(){
-  let h='';
-  list.forEach(function(t,i){
-    h+='<div class="task"><div>'+t[0]+'<br><small>পুরস্কার '+t[1]+' টাকা</small></div><button class="claim" onclick="earn(this,'+t[1]+')">করো</button></div>';
-  });
-  document.getElementById('tasks').innerHTML=h;
-  document.getElementById('tasks2').innerHTML=h;
-}
+let bal=+localStorage.getItem('bal')||0;
+let done=+localStorage.getItem('done')||0;
+let refs=+localStorage.getItem('refs')||0;
+let myid='guest';
 function show(){
-  document.querySelectorAll('.bal').forEach(e=>e.innerText=bal.toFixed(2));
-  document.getElementById('done').innerText=done;
-  document.getElementById('done2').innerText=done;
-}
-function earn(btn,tk){
-  bal+=tk; done++;
-  localStorage.setItem('bal',bal);
-  localStorage.setItem('done',done);
-  btn.innerText='হইছে ✓'; btn.disabled=true;
-  show();
-}
-function go(id,n){
-  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('active'));
-  document.querySelectorAll('.nav div')[n].classList.add('active');
-}
+document.querySelectorAll('.bal').forEach(e=>e.innerText=bal);
+document.querySelectorAll('.done').forEach(e=>e.innerText=done);
+document.querySelectorAll('.refs').forEach(e=>e.innerText=refs);
+document.getElementById('reflink').value='https://t.me/kajkori_earn_bot?start=ref'+myid;
+localStorage.setItem('bal',bal);localStorage.setItem('done',done);
+localStorage.setItem('refs',refs);}
+function go(id){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
+document.getElementById(id).classList.add('on');show();}
+function earn(n){bal+=n;done++;show();alert('৳'+n+' যোগ হইছে!');}
+function copyRef(){let i=document.getElementById('reflink');i.select();
+document.execCommand('copy');alert('রেফার লিংক কপি হইছে! বন্ধুদের পাঠাও');}
 function withdraw(){
-  let num=document.getElementById('bkash').value;
-  if(bal<50) alert('আগে ৫০ টাকা জমাও, এখন আছে '+bal.toFixed(2)+' টাকা');
-  else if(num.length<11) alert('ঠিক বিকাশ নম্বর দাও');
-  else alert('আবেদন হইছে! '+num+' নম্বরে পাঠানো হইবে');
-}
-draw(); show();
-if(window.Telegram&&Telegram.WebApp){
-  Telegram.WebApp.ready(); Telegram.WebApp.expand();
-  let u=Telegram.WebApp.initDataUnsafe.user;
-  if(u) document.getElementById('name').innerText=u.first_name;
-}
-</script>
-</body>
-</html>
+let n=document.getElementById('num').value;
+let a=+document.getElementById('amt').value;
+if(refs<5)alert('টাকা তুলতে ৫ জন রেফার লাগবে, তোমার হইছে '+refs+' জন');
+else if(a<50)alert('কমপক্ষে ৫০ টাকা তুলতে হইবে');
+else if(a>bal)alert('ব্যালেন্সে এত টাকা নাই');
+else if(n.length<11)alert('ঠিক বিকাশ নম্বর দাও');
+else{bal-=a;show();alert('৳'+a+' তোলার আবেদন হইছে!');}}
+let tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();
+let u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
+if(u){myid=u.id;document.getElementById('name').innerText=u.first_name;
+document.getElementById('name2').innerText=u.first_name;}}
+show();
+</script></body></html>
